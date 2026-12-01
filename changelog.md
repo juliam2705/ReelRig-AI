@@ -1,3 +1,46 @@
+# Changelog — ReelRig AI
+
+## [v0.7.3-beta] — December 1, 2026 fixing bugs
+### Production Polish, Audio Safety, Storytime Worlds & $0 3D Thumbnails
+
+**New Features**
+- **Standalone vs. Serialized Mode:** Added an explicit mode toggle for story creation. `Standalone` mode generates complete, self-contained videos with clean endings—disabling forced `"Episode 1"` numbering, cliffhanger tails, and accidental loop cuts.
+- **Script-to-3D Entity Grounding:** Added a deterministic scene validator that verifies characters, threats, props, and environment cues mentioned in the narration actually appear in the 3D scene instead of leaving empty rooms.
+- **5 Bright Storytime 3D Environments:** Added calibrated, outline-free stylized interiors built for `Toon-Cinema 3D`—Supermarket Aisle (with overhead sprinklers & wet floor decals), School Hallway with Lockers, Campus Cafeteria/Diner, Cozy Living Room, and Bedroom PC Desk.
+- **Procedural Auto-Foley SFX Engine (`$0`):** Added offline, frame-accurate procedural sound effects synced automatically to physics and overlays (whip-pan whooshes, SMS/UI pops, strikethrough slashes, cup drop splashes, impact thuds, sprinkler mist, and phone buzz), exported both in the main mix and the `03_sfx_cues.wav` DaVinci stem.
+- **Quick 3D Shot Inspector:** Added a collapsible per-shot `3D Direct` panel for instant `$0` manual overrides (environment, expression, camera shot, posture, prop/contact action, and 2D overlay) without regenerating the script.
+- **Native 3D Studio Thumbnail Snapshot (`$0`):** Render 100% character-consistent `16:9` and `9:16` thumbnails straight from the WebGL engine with live expression/framing/Bokeh overrides, safe-zone typography, and 1-click **3 A/B Variants** for YouTube Test & Compare.
+- **Beginner / Pro Workspace & Updated Landing:** Streamlined the landing Hero around interactive `Toon-Cinema 3D` previews, added a `Pro Mode` toggle for advanced controls, and linked free micro-tools directly into the `$0` Sandbox.
+
+**Fixes & Maintenance**
+- **Post-Export Audio Sanity Guard + Inline MP4 Preview:** Automatically checks final mixed export audio (RMS/peak) to block accidental silent MP4 downloads, and embeds an instant in-modal MP4 player with verified audio level readout before download.
+- **Lookdev & Camera Polish:** Clamped `UnrealBloomPass` thresholds to prevent overexposed character faces and unreadable white UI blocks; removed stale recycled hook banners; stripped hashtag spam from generated titles; added hard camera-vs-character clearance and closed-door collision guards.
+- **Model & Codebase Hygiene:** Updated retired Dec 1 model IDs to current production equivalents (`gemini-3.5-flash-lite`, `gemini-3.8-flash`, `gemini-nano-banana-2.1`, `gemini-3.8-flash-lite-tts`), removed orphaned modules/unused dependencies, and trimmed the production bundle.
+
+---
+
+## [v0.7.2-beta] — November 30, 2026
+### `Toon-Cinema 3D` Visual Preset & Deterministic Physics / Contact Engine
+
+**New Features**
+- **Deterministic Prop Sockets & Lifecycle Engine:** Added named rig bone sockets (`hand_R/L`, `two_hand_chest`, `mouth`, `ear_R`, `head_top`, `shoulder`, `collar`) and pure-time physics for zero-float prop interactions: `pickup`, one- and two-hand holding, sipping, phone calls, smooth character-to-character `handover`, surface placement, gravity drops with bounce & splash decals, and ballistic throws.
+- **Anti-Clipping Character Contact & Seating IK:** Implemented paired 2-Bone IK choreography (`hold_hands`, `hug_embrace`, `grab_collar_pull`, `cheek_kiss`, `whisper_ear`, `high_five`, `jump_into_arms`, `push_back`) backed by capsule-vs-capsule and head-sphere separation guards, plus calibrated furniture seating (`chair`, `couch`, `bench`, `bed`, `bleachers`), ladder climbing, and door-hinge IK.
+- **Flagship `Toon-Cinema 3D` Lookdev:** Introduced **Warm Indie Cinema** and **Comic Cel-Pop** presets featuring character- and hero-prop-only inverted-hull ink outlines, expanded procedural wardrobes/hair, expressive 2D canvas faces (blush, tears, sweat drops, lip-sync visemes), shallow **Bokeh Depth of Field** with speaker autofocus, floating dust motes, and 4 emotional lighting moods.
+- **Interactable Stylized Prop Kit:** Added zero-asset procedural props including dynamic-screen 3D smartphones, steaming/spillable mugs & milkshakes, ribbon gift boxes, walkie-talkies, handheld mics, snowballs, duffle bags, mini wheeled robots, and calibrated furniture.
+- **Dialogue Camera Grammar & 2D-over-3D Inserts:** Added `OTS` left/right, `two_shot_cozy`, `whip_pan_reaction`, `macro_prop_insert`, and subtle handheld sway, plus 5 deterministic 2D overlays (`phone_overlay`, handwritten notes/polaroids, chapter rule cards, split-screen character intros, and kinetic head-pop callouts).
+- **Zero-API Sandbox Showcase:** Added the playable **`Toon-Cinema 3D: Physical Interaction Showcase`** demo and wired automatic physical choreography into the AI Story Director.
+
+---
+
+## [v0.7.1-beta] — November 29–30, 2026
+### Performance, Embedded Preview Stability & QA Automation
+
+**Improvements & Fixes**
+- **Faster Cold Loads & Code Splitting:** Converted heavy modals, secondary routes, and tools to `React.lazy` + `Suspense`, deferred heavy engines (`Three.js`, `Rive`, `HeadTTS`, `Mediabunny`, `JSZip`) to on-demand dynamic imports, and configured Vite vendor chunk splitting.
+- **Snappier Studio UI:** Isolated high-frequency playback timeline ticks from top-level React re-renders, memoized heavy storyboard/timeline components, ensured idle WebGL frames stay render-on-demand, and added lazy loading for preview assets.
+- **Embedded Preview & Iframe Resilience:** Adjusted preview security headers to unblock embedded studio previews, wrapped storage/IndexedDB access with safe fallbacks, and ensured the UI boots immediately without blocking on remote config requests.
+- **End-to-End Smoke Suite:** Added a 6-test automated Playwright smoke suite covering core boot, Studio, Sandbox, and export flows.
+
 ## [v0.7.0-beta] - 2026-11-29 MAJOR UPDATE
 ### 🎬 Dual-Aspect 3D Engine (9:16 ↔ 16:9), Lighting Stability & Analytical IK
 - Dual-Aspect 3D & Hybrid 4-Lens FOV Calibration (cinematicCameraAndFx.ts, threeShortsRenderer.ts, SequenceStage.tsx): Unlocked native 16:9 (1920×1080) 3D rendering and export alongside 9:16 (1080×1920) with a calibrated 4-lens dual-aspect FOV table and preview-only Safe Zone overlays (YouTube Shorts, TikTok In-Feed, and 16:9 SMPTE CTV).
