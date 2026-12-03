@@ -1,4 +1,58 @@
+
 # Changelog — ReelRig AI
+
+## ReelRig AI `[v0.7.4-beta]` — Pro Studio Redesign, Community Showcase, Bilingual EN/PL & Technical SEO (2026-12-03)
+
+A major UI/UX, community, and discoverability update focused on making the **Pro Studio** workspace cleaner, launching a moderated **Community Showcase**, achieving full **English & Polish** parity, and fixing search engine indexing for `reelrig.ai.studio`.
+
+---
+
+### ✨ New Features
+
+* **Community Showcase (`/showcase`) & Admin Moderation**
+  * Added a dedicated `/showcase` gallery featuring direct, aspect-matched embedded video players (`9:16` & `16:9`) for **YouTube (Videos & Shorts), TikTok (including `vm.tiktok.com` mobile links), Instagram Reels, Vimeo, and Streamable**.
+  * Added clickable **Video Type Tags**, platform/aspect filters, sorting (`Featured`, `Most Liked`, `Newest`), and deduplicated **Like / Dislike** voting (`X-Voter-Id`).
+  * Added a submission modal with live playable embed preview — all public submissions enter a moderation queue.
+  * Integrated an **Admin Moderation Panel** (`Pending` / `Approved` / `Rejected`) with inline video preview, Approve, Reject, Feature, Edit Tags, Delete, and `+ Add Official Video`.
+* **Interactive Landing Page Modules**
+  * Added a draggable **Hero Compare Slider** (`Raw Script / Beat Prompt` vs live 3D render preview) with mouse & touch support.
+  * Added an interactive **$0 Savings Calculator** with custom range sliders and workload presets (`Starter`, `Daily Channel`, `Studio`) comparing cloud AI video subscriptions against ReelRig's `$0` local WebGL 3D rendering.
+* **Pro-App Workflow Upgrades** *(usuń sekcję, jeśli jeszcze nie wdrożone)*
+  * Added a Raycast-style **Command Palette (`Ctrl+K` / `Cmd+K`)** and keyboard shortcuts cheatsheet.
+  * Added local **Undo / Redo (`Ctrl+Z` / `Ctrl+Shift+Z`)** history, an **IndexedDB Projects Manager**, and **PWA** installability.
+
+---
+
+### 🎨 UI / UX Redesign
+
+* **Pro Studio 3-Zone Workspace Redesign**
+  * Replaced crowded stacked forms in Pro Mode with a calm, Linear/DaVinci-inspired 3-zone layout: a slim left tool rail, a dominant center 3D WebGL stage with a compact storyboard timeline strip, and a right **4-tab Inspector** (`Scene & 3D`, `Shot`, `Audio`, `Style & FX`) showing one active tab at a time.
+* **Minimalist Obsidian Landing Page & Navbar**
+  * Streamlined the top navigation bar into a clean sticky glass header (`Showcase`, `Tutorial`, `More ▾` dropdown) with a dedicated mobile/landscape drawer.
+  * Added a GPU-accelerated, animated **liquid-gold ambient aurora glow** behind the Hero section (optimized for iOS Safari without heavy `blur()` freezes).
+  * Fixed the `16:9 Longform` preview card alignment next to `9:16 Shorts` by locking the thumbnail tightly to `aspect-video` and adding a matching obsidian spec card underneath.
+  * Fixed iPhone landscape Dynamic Island / notch clipping via `env(safe-area-inset-*)` padding.
+
+---
+
+### 🌍 Bilingual Parity (`EN` & `PL`)
+
+* Completed full **English (`EN`)** and **Polish (`PL`)** UI translation coverage across the redesigned navbar, Landing Page, Showcase, Admin Panel, and Studio modals while keeping UI language independent from episode/TTS language.
+* Extended 3D **Entity Grounding** and B-Roll parsers with Polish keyword dictionaries (locations, props, vehicles, threats, and facial expressions).
+* Enforced Latin-Ext font stacks and locale-safe uppercasing so Polish diacritics (`ą ć ę ł ń ó ś ź ż`) render cleanly on 2D Canvas captions, overlays, and MP4 exports.
+
+---
+
+### 🔍 Technical SEO & Bug Fixes
+
+* **Fixed Canonical Domain Mismatch in Sitemap & Meta Tags:** Resolved an issue where `/sitemap.xml`, `/robots.txt`, and canonical URLs pointed to the internal Cloud Run `.run.app` host instead of `https://reelrig.ai.studio`.
+* Added dynamic `/sitemap.xml`, `/robots.txt`, server-side per-route `<title>` / Open Graph / `og:site_name` injection, `WebSite` + `SoftwareApplication` JSON-LD schemas, and a brand favicon for Google Search Console.
+* **Fixed Savings Calculator Interactivity:** Fixed hardcoded preset highlight state, slider pointer interception, and scale tick alignment (`0 / 4 / 8 / 12` and `0 / 15 / 30 / 60`).
+* Removed duplicate Hero CTA links and aligned sample script cues in `HeroCompareSlider` with actual TTS labels and preview imagery.
+
+---
+
+**Live Studio:** https://reelrig.ai.studio
 
 ## [v0.7.3-beta] — December 1, 2026 fixing bugs
 ### Production Polish, Audio Safety, Storytime Worlds & $0 3D Thumbnails
