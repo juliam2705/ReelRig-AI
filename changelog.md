@@ -1,6 +1,57 @@
 
 # Changelog — ReelRig AI
 
+ReelRig AI [v0.8.0-beta] is a major architecture, 3D production, and reliability update. It introduces Zero-API 3D Scene Kits, per-shot Camera Keyframes, unified 1:1 preview-to-MP4 compositing and audio scheduling, 1-click YouTube/TikTok draft publishing, an 11-fix security hardening pass, and a full modular refactor of the core studio and backend with 11 automated Vitest suites.
+
+## Highlights (TL;DR)
+- **Zero-API 3D Scene Kits:** Four 1-click ready-to-render 3D sets (Midnight Gas Station, Interrogation Room, Underground Bunker, Highway Chase) running 100% locally with zero API calls.
+- **Per-Shot Camera Keyframes & Safe-Zone Guides:** New Camera Keyframe Editor for smooth deterministic camera motion/FOV curves plus live YouTube Shorts / TikTok safe-zone overlays in the 3D viewport.
+- **1:1 Live Preview & MP4 Export Parity:** Unified `sharedFrameCompositor` and `sharedAudioPlan` engines ensure captions, HUD overlays, ducking, SFX markers, and 3D frames match across preview and export.
+- **Voice-First Local Whisper Word-Sync:** Deterministic word-level timing and Oculus 15-viseme lip-sync bridge for human-voiced episodes with lossless active-word Shorts captions.
+- **One-Click Private Draft Publishing:** Direct YouTube Data API v3 resumable private draft uploads and TikTok Content Posting API v2 inbox drafts from `PublishPackModal` with safe local fallback.
+- **StoryBible 3D Wardrobe & Standalone Ending Guard:** Locked cross-shot character outfits/roles and strict automated enforcement banning "Part 2" cliffhangers or viewer questions in Standalone episodes.
+- **Major Modular Refactor & 11 Vitest Suites:** Split 6 oversized core files (~34k+ lines) into 80+ focused submodules backed by automated unit tests for determinism, collisions, captions, audio QA, and security.
+- **Security Hardening & Export Fixes:** Resolved 11 security findings (SSRF protection, OAuth XSS/origin locks, BYOK spend-cap clamping, Firestore invite expiration) and fixed MP4 export routing & audio tail clipping.
+
+---
+
+## 3D Engine, Scene Kits & Camera Directing
+- **Zero-API 3D Scene Kits (`src/engine/world3d/sceneKits.ts`):** Added 4 complete deterministic 3D production sets running locally at `$0` API cost—**Midnight Gas Station**, **Interrogation Room**, **Underground Bunker**, and **Highway Chase**—complete with grounded props, enclosed indoor ceilings, dynamic lighting, and `Low` / `Ultra Cinema` quality profile support.
+- **Camera Keyframe Editor (`CameraKeyframeEditorPanel.tsx` & `cameraKeyframeEvaluator.ts`):** Added keyframe-based camera choreography inside Pro Studio so creators can control exact camera positions, look targets, and framing curves deterministically per shot.
+- **StoryBible 3D Wardrobe System (`storyBibleWardrobe.ts`):** Added deterministic cast role inference and persistent 3D wardrobe mapping so protagonists, allies, and antagonists keep consistent outfits and accessories across cuts and episodes.
+- **Live Safe-Zone Overlay (`SafeZoneOverlay.tsx`):** Added compact and detailed 9:16 YouTube Shorts / TikTok UI safe-zone guides directly inside the Studio viewport so captions and subjects stay clear of platform buttons.
+
+## Deterministic Export Parity, Audio & Voice-First Sync
+- **Single Source of Truth Frame Compositor (`src/engine/compositor/sharedFrameCompositor.ts`):** Unified tactical diagrams, radar/route overlays, HUD badges, lossless caption chunking, cut transitions, and color/vignette passes between live preview (`SequenceStage`) and offline MP4/WebM export (`deterministicMp4Exporter`).
+- **Unified Audio Scheduling Plan (`src/engine/compositor/sharedAudioPlan.ts`):** Synchronized sample-accurate TTS windows, BGM ducking/silence-drop pockets (`music_cut_drop`, `dead-silence-drop`), manual `shot.sfxMarkers`, Smart 3D Lighting Director auto-SFX (`power_down_breaker`, `flashlight_click`), and procedural Auto-Foley across preview, timeline, and export.
+- **Local Whisper Word-Sync Bridge (`whisperWordSyncBridge.ts` & `localWhisperAligner.worker.ts`):** Added deterministic word-timestamp alignment and Oculus 15-viseme cue generation for Voice-First (`human_master`) workflows, driving synchronized Shorts captions and 3D lip-sync.
+- **MP4 Export Audio & Visual Fixes:**
+  - Bypassed the simplified OffscreenCanvas stub worker path (`enableWebWorkerStreamExport` defaulted to `false`) so 3D MP4 exports always render through the full Three.js engine matching live preview.
+  - Hardened pre-render audio verification (`Audio Verified -1.0 dBFS` sanity checks) and extended export duration calculation so final voice lines finish cleanly without mid-sentence cutoffs.
+
+## Publishing Workflow & Narrative Controls
+- **One-Click Private Draft Service (`src/services/draftPublishService.ts`):** Connected `PublishPackModal` to YouTube Data API v3 resumable private draft uploads and TikTok Content Posting API v2 inbox drafts (safely proxied via `/api/publish/tiktok/*`), with a 1-click local MP4 + formatted metadata fallback whenever tokens are disconnected or expired.
+- **Standalone Ending Guard (`server/services/standaloneEndingGuard.ts`):** Extracted a dedicated deterministic validator that strips/blocks `"Part 2"` cliffhangers, `"Vote A or B"` prompts, and question-mark endings in `Standalone` mode (EN & PL).
+
+## Major Codebase Refactor & Automated Testing
+- **Modularized 6 Monolithic Core Files into 80+ Focused Submodules:**
+  - `src/App.tsx` → `src/app/*` (lazy route registry, public route renderer, keyboard shortcuts, export handlers, workspace shell, modals container).
+  - `src/components/SequenceStage.tsx` → `src/components/sequenceStage/*` (playback & live audio sync hooks, Pro NLE stage view, QA gate drawer, viewport overlays, safe-zone overlay, director strip).
+  - `src/components/pro/ProRightInspector.tsx` → `src/components/pro/rightInspector/*` (dedicated Scene, Shot, Audio, and Style/FX tab and advanced panels).
+  - `src/hooks/project/useGenerationPipeline.ts` → `src/hooks/project/generationPipeline/*` (voice actions, batch background helpers, repair/consistency actions, branching, reflow, language cloning, season carryover).
+  - `server/scriptStudioRoutes.ts` → `server/scriptStudio/*` (schemas, sanitizers, prompts, day generation, choreography compilation, viral retention, TTS & batch asset routes).
+  - `server/routes/storyDirectorRoutes.ts` → `server/routes/storyDirector/*` (LLM helpers, shot/episode schemas, location specs, continuity/pacing normalizers, start/continue/extend/reflow routes).
+- **Automated Vitest Unit Test Suite (`tests/unit/*`):** Added 11 fast unit test suites (`npm run test:unit`) covering 3D engine determinism, shot timing, obstacle navigation grids, `frameEvaluator3D`, lossless Shorts caption chunking, audio/QA gates, secret scrubbing, shared compositor & audio plans, 3D scene kits & wardrobe, camera keyframes & draft publish, and Whisper/worker gates.
+
+## Security Hardening (11 Issues Resolved)
+- **SSRF Protection (`server/routes/projectExportRoutes.ts`):** Added `assertSafeOutboundHttpUrl` blocking private/loopback/link-local IP ranges, enforcing max 3 validated redirects, 15 MB payload cap, and `image/*` MIME checks.
+- **OAuth & Popup Hardening (`projectExportRoutes.ts`):** Escaped all callback error HTML (`escapeHtml`), removed refresh token DOM exposure, restricted `postMessage` targets to `window.location.origin`, and removed hardcoded TikTok OAuth state fallback secrets.
+- **Strict Auth & BYOK Spend Caps (`byokCostKillSwitch.ts`, `publicSecurityMiddleware.ts`):** Enforced strict `email_verified === true` on token fallback, clamped client `x-byok-*` spend-cap headers so callers can never raise server limits, and separated `401 AUTH_REQUIRED` vs `403 ADMIN_ONLY` admin responses.
+- **Firestore Rules & Secret Scrubbing (`firestore.rules`, `server.ts`, `totpSecurity.ts`):** Enforced atomic `expiresAtMs` expiration checks on invite codes and allowlist redemptions, removed legacy `X-Admin-Key` remnants, routed API errors through `scrubSensitiveSecrets`, and added production warnings for ephemeral 2FA encryption keys.
+
+## Build & Production Optimizations
+- Reduced production build footprint to stay comfortably under the 250 MB deployment ceiling by trimming heavy bundled ML/WASM dependencies, keeping dev/test tooling out of runtime paths, and disabling production source maps.
+
 ## ReelRig AI `[v0.7.4-beta]` — Pro Studio Redesign, Community Showcase, Bilingual EN/PL & Technical SEO (2026-12-03)
 
 A major UI/UX, community, and discoverability update focused on making the **Pro Studio** workspace cleaner, launching a moderated **Community Showcase**, achieving full **English & Polish** parity, and fixing search engine indexing for `reelrig.ai.studio`.
