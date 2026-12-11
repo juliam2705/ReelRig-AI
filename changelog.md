@@ -1,6 +1,18 @@
 
 # Changelog — ReelRig AI
 
+## [v0.8.1-beta] (December 11, 2026)
+
+### ✨ New Features
+* **Custom Maps & Characters:** Added the ability to create and customize your own 3D maps and characters.
+* **New Domain:** ReelRig AI is now officially live at **reelrigai.com**.
+
+### 🚀 Improvements & Fixes
+* **3D Models:** Upgraded and refined existing models.
+* **Camera:** Improved camera behavior, controls, and smoothness.
+* **Stability:** General stability fixes and performance improvements across the app.
+
+
 ## ReelRig AI [v0.8.0-beta] is a major architecture, 3D production, and reliability update. It introduces Zero-API 3D Scene Kits, per-shot Camera Keyframes, unified 1:1 preview-to-MP4 compositing and audio scheduling, 1-click YouTube/TikTok draft publishing, an 11-fix security hardening pass, and a full modular refactor of the core studio and backend with 11 automated Vitest suites.
 
 ### Highlights (TL;DR)
