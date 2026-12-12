@@ -1,6 +1,17 @@
 
 # Changelog — ReelRig AI
 
+## [v0.8.2-beta] — 2026-12-13
+
+### 🚀 Under-the-Hood 3D Engine Overhaul
+* **Modular 3D Architecture:** Rebuilt the core 3D animation, character rig, physics, camera, and environment systems into clean, independent modules—making the engine easier to scale and paving the way for faster updates.
+* **Cleaner Scene Startup:** Removed legacy duplicated engine code and streamlined 3D rendering initialization for more consistent performance.
+* **Reliable Animation & Physics:** Verified frame-by-frame stability across character movement, prop interactions, and camera motion so previews and exports stay smooth and predictable.
+
+### 🐛 Fixes
+* **Outdoor Fallback Scenes:** Fixed a bug that could affect automatically generated 3D fallback environments.
+* **Routing & Hosting:** Cleaned up redirect and deployment configurations for more reliable page loading.
+
 ## [v0.8.1-beta] (December 11, 2026)
 
 ### ✨ New Features
