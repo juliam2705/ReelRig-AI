@@ -353,7 +353,7 @@ A major UI/UX, community, and discoverability update focused on making the **Pro
 
 First public release of **ReelRig AI** — a browser-based AI video studio powered by **Three.js 3D** and **2D Ink** engines for creating 9:16 Shorts/TikToks and 16:9 story videos.
 
-**Live App:** [viral-ai-videos.ai.studio](https://viral-ai-videos.ai.studio)
+**Live App:** [reelrigai.com](https://reelrigai.com)
 
 ### Added
 - **Dual Rendering Engines** – Interactive Three.js WebGL 3D engine alongside stylized 2D Ink presets.
