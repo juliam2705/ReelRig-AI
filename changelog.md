@@ -1,6 +1,12 @@
 
 # Changelog — ReelRig AI
 
+## [v0.8.3-beta] — 2026-12-13
+
+### Added a vertexAI option to **byok**
+
+### Fixed Camera bugs and and its behaviour
+
 ## [v0.8.2-beta] — 2026-12-13
 
 ### 🚀 Under-the-Hood 3D Engine Overhaul
