@@ -3,16 +3,16 @@
 
 ## [v0.8.4-beta] — 2026-12-19
  
-# ✨ New Features
+### ✨ New Features
 Event-Driven SFX & Retention Tools: Added automated event-driven SFX scheduling, a Pre-Flight Render Check, and a Visual Hook Switcher to boost early viewer retention.
 Seasonal Holiday UI: Upgraded the seasonal overlay, snowman, Santa hat badge, and smooth holiday animations across the interface.
 
-# 🎬 Story, 3D Engine & Export Improvements
+### 🎬 Story, 3D Engine & Export Improvements
 Audio, Subtitle & Export Sync: Tightened synchronization across TTS narration, active captions, and MP4 export tail timing while optimizing 0–6s hook retention.
 16:9 Nano Banana 3 Consistency: Improved visual consistency, cross-shot story continuity, and episode pacing for longform 16:9 generation.
 3D World & Camera Fixes: Eliminated phantom doors/props, erratic camera jumps, post-FX glitches, and lighting/in-world FX edge cases.
 Story Director & Grounding: Refined shot normalization, entity grounding validation, standalone ending checks, and added unit regression tests (viralFixesRegression.test.ts).
-# 🐛 Fixes & Reliability
+### 🐛 Fixes & Reliability
 What's New / GitHub Releases Feed: Added a direct GitHub API fallback and fixed parsing of inline bullet lists and heading-only release notes so release descriptions always display properly.
 iOS Safari IndexedDB Saving: Fixed silent transaction aborts, captured real putReq.error details, added versionchange cleanup, and added automatic retry for transient Safari/iOS storage errors.
 Cloudflare Edge SEO & Redirects: Enabled Cloudflare Worker edge SEO middleware with canonical 301 www/http redirects and footer/SEO polish.
