@@ -1,6 +1,32 @@
 
 # Changelog — ReelRig AI
 
+## [v0.9.0-beta] — 2026-12-24
+### ✨ New Features
+Motion Graphics Studio: New editorial-style motion graphics mode with animated templates, charts, code/collage scenes, synced sound effects, and a dedicated scene editor.
+Style Categories: Visual styles are now neatly grouped into categories (3D, 2D, Motion Graphics, etc.) when picking a style.
+Writer → Critic Script Pipeline: Improved two-pass script generation that cuts out generic "AI slop" and sharpens hooks and pacing.
+Comment-to-Episode: Paste a viewer comment (username + text) to automatically turn it into an episode with an on-screen comment bubble.
+Hybrid 2.5D & Color Palettes: Added new motion graphic overlay cards, kinetic text behind 3D characters, live Frame-0 meters, and curated color palettes (including Cream & Graphite).
+Procedural Props & Visual Cues: Automatically generates matching 3D props and timed 2D visual cues synced to narration.
+9:16 Parody Mode: Added a dedicated comedic/parody storytelling style.
+New /play 3D Minigame: Added a standalone, lazy-loaded 3D drift minigame (Night Drift Escape) with procedural audio, dynamic survival rules, hidden easter eggs, CCTV PNG snapshots, a local leaderboard, and a button to turn your run into a 3D Short draft.
+Seasonal Events: Added seasonal themes, mascots, and decor with a simple On/Off toggle in the footer.
+### 🎬 3D Engine, Animation & Audio
+Upgraded camera movement and character animations across all 3D styles, plus much better sculpted 3D hair models.
+Fixed an issue where stylized 3D characters could spin 360° in place.
+Added automated pattern interrupts, split-view framing, silence drops, voice filters, and proper loudness mastering (LUFS).
+Improved story continuity and pacing across all 17 visual styles, plus smarter zombie movement and cleaner 3D rendering stability.
+Fixed Stage Director navigation and added an EN/PL toggle (defaulting to English).
+### 🧰 Creator Tools Upgrades
+Added Audio Loudness (-14 LUFS) Checker with 1-click browser WAV normalization & trimming and a YouTube Pre-Upload Checklist.
+Major upgrades across all 14 free tools: real loudness & hook scoring, multi-format subtitle export (.srt, .vtt, .ass), live 9:16 caption preview, transparent safe-zone PNG export, thumbnail A/B grayscale/blur test, GLB diagnostics & screenshot export, and Undo/Redo in the Map Builder.
+Added a unified header and share buttons across all creator tools, with offline-safe previews.
+### 🌐 SEO, Privacy & Stability
+Full English ↔ Polish parity across all 14 creator tool pages, updated sitemaps, richer FAQ, and improved search indexing.
+Stricter opt-in GDPR cookie consent with automatic cleanup when declined.
+Improved auth reliability, admin stats syncing, faster loading through code splitting, and expanded automated test coverage.
+
 ## [v0.8.4-beta] — 2026-12-19
  
 ### ✨ New Features
